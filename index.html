@@ -404,7 +404,7 @@ input[type=file]::file-selector-button:hover{
 }
 .addbar .btn{
   flex:1;
-  min-width:160px;
+  min-width:140px;
   padding:11px 16px;
   border-radius:12px;
   font-size:14px;
@@ -472,6 +472,7 @@ input[type=file]::file-selector-button:hover{
  <div class="addbar">
   <button class="btn p" id="addMc">+ 5지선다 추가</button>
   <button class="btn p" id="addBl">+ 빈칸넣기 추가</button>
+  <button class="btn d" id="clearAll">전체 삭제</button>
  </div>
  <p class="hint" style="text-align:center;margin-top:14px">문제 번호는 순서대로 자동으로 붙어. 내용은 이 브라우저에 자동 저장돼.</p>
 </div>
@@ -496,7 +497,7 @@ function renderCards(){
   var pt=d.querySelector(".pts");pt.value=q.p;pt.oninput=function(){q.p=pt.value;later()};
   var qq=d.querySelector(".qq");qq.value=q.q;qq.oninput=function(){q.q=qq.value;later()};
   d.querySelector(".up").onclick=function(){mv(i,-1)};d.querySelector(".dw").onclick=function(){mv(i,1)};
-  d.querySelector(".dl").onclick=function(){if(S.qs.length>1){S.qs.splice(i,1);later();renderCards()}else{S.qs[0]=newQ("mc");renderCards()}};
+  d.querySelector(".dl").onclick=function(){if(S.qs.length>1){S.qs.splice(i,1);later();renderCards()}else{S.qs[0]=newQ("mc");later();renderCards()}};
   var ex=d.querySelector(".ex");
   if(q.t==="mc"){
    for(var k=0;k<5;k++)(function(k){var o=document.createElement("div");o.className="opt";o.innerHTML='<input type="radio" name="a'+q.id+'" title="정답"><span>'+CN[k]+'</span><input type="text" placeholder="보기 '+(k+1)+'">';var r=o.querySelector('input[type=radio]');r.checked=q.a===k;r.onchange=function(){q.a=k;later()};var t=o.querySelector('input[type=text]');t.value=q.c[k]||"";t.oninput=function(){q.c[k]=t.value;later()};ex.appendChild(o)})(k);
@@ -510,6 +511,14 @@ function renderCards(){
  });
 }
 function mv(i,d){var j=i+d;if(j<0||j>=S.qs.length)return;var t=S.qs[i];S.qs[i]=S.qs[j];S.qs[j]=t;later();renderCards()}
+function clearAllQs(){
+ if(!confirm("모든 문제를 삭제할까요? (기본 빈 문제 1개만 남고 초기화돼)"))return;
+ S.qs=[newQ("mc")];
+ save();
+ renderCards();
+ document.getElementById("importStatus").textContent="모든 문제를 삭제했어.";
+ window.scrollTo(0,0);
+}
 function normalizeImported(item){
  var p=item&&item.p?item.p:item;
  if(!p||typeof p!=="object")return null;
@@ -603,6 +612,7 @@ function init(){
  t.oninput=function(){S.title=t.value;later()};s.oninput=function(){S.sub=s.value;later()};a.onchange=function(){S.ak=a.checked;later()};
  document.getElementById("addMc").onclick=function(){S.qs.push(newQ("mc"));later();renderCards();window.scrollTo(0,document.body.scrollHeight)};
  document.getElementById("addBl").onclick=function(){S.qs.push(newQ("blank"));later();renderCards();window.scrollTo(0,document.body.scrollHeight)};
+ document.getElementById("clearAll").onclick=clearAllQs;
  document.getElementById("importBtn").onclick=importJson;document.getElementById("tE").onclick=function(){tab(false)};document.getElementById("tP").onclick=function(){tab(true)};document.getElementById("bPdf").onclick=exportPdf;renderCards();
 }
 init();
