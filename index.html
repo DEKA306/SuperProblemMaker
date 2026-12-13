@@ -460,12 +460,12 @@ input[type=file]::file-selector-button:hover{
   </div>
   <div class="importline">
    <b>문제변형기 결과 가져오기</b>
-   <div class="hint">문제변형기에서 저장한 problems.json을 선택해. verified=true인 검증 통과 문제만 가져와.</div>
+   <div class="hint">문제변형기에서 저장한 problems.json을 선택하십시오. verified=true인 검증 통과 문제만 가져옵니다.</div>
    <div class="row" style="margin-top:10px">
     <input type="file" id="jsonFile" accept=".json,application/json" style="flex:1;min-width:180px">
     <button class="btn p" id="importBtn">JSON 불러오기</button>
    </div>
-   <div class="status" id="importStatus">가져온 문제는 현재 문제 목록 뒤에 추가돼. 기존 문제는 유지돼.</div>
+   <div class="status" id="importStatus">가져온 문제는 현재 문제 목록 뒤에 추가됩니다. 기존 문제는 유지됩니다.</div>
   </div>
  </div>
  <div id="cards"></div>
@@ -474,7 +474,7 @@ input[type=file]::file-selector-button:hover{
   <button class="btn p" id="addBl">+ 빈칸넣기 추가</button>
   <button class="btn d" id="clearAll">전체 삭제</button>
  </div>
- <p class="hint" style="text-align:center;margin-top:14px">문제 번호는 순서대로 자동으로 붙어. 내용은 이 브라우저에 자동 저장돼.</p>
+ <p class="hint" style="text-align:center;margin-top:14px">문제 번호는 순서대로 자동으로 부여됩니다. 작성 내용은 이 브라우저에 자동 저장됩니다.</p>
 </div>
 <div id="pv"><div id="warn"></div><div id="pages"></div></div>
 </div>
@@ -492,7 +492,7 @@ function renderCards(){
  var box=document.getElementById("cards");box.innerHTML="";
  S.qs.forEach(function(q,i){
   var d=document.createElement("div");d.className="box card";
-  d.innerHTML='<div class="ch"><span class="no">'+(i+1)+'</span><select class="ty"><option value="mc">5지선다</option><option value="blank">빈칸넣기</option></select><input class="pts" type="number" min="0" placeholder="배점"><span class="sp"></span><button class="btn up">↑</button><button class="btn dw">↓</button><button class="btn d dl">삭제</button></div><textarea class="qq" rows="3" placeholder="문제를 입력하세요"></textarea><div class="ex"></div>';
+  d.innerHTML='<div class="ch"><span class="no">'+(i+1)+'</span><select class="ty"><option value="mc">5지선다</option><option value="blank">빈칸넣기</option></select><input class="pts" type="number" min="0" placeholder="배점"><span class="sp"></span><button class="btn up">↑</button><button class="btn dw">↓</button><button class="btn d dl">삭제</button></div><textarea class="qq" rows="3" placeholder="문제를 입력하십시오"></textarea><div class="ex"></div>';
   var ty=d.querySelector(".ty");ty.value=q.t;ty.onchange=function(){q.t=ty.value;q.a=q.t==="mc"?-1:"";later();renderCards()};
   var pt=d.querySelector(".pts");pt.value=q.p;pt.oninput=function(){q.p=pt.value;later()};
   var qq=d.querySelector(".qq");qq.value=q.q;qq.oninput=function(){q.q=qq.value;later()};
@@ -501,7 +501,7 @@ function renderCards(){
   var ex=d.querySelector(".ex");
   if(q.t==="mc"){
    for(var k=0;k<5;k++)(function(k){var o=document.createElement("div");o.className="opt";o.innerHTML='<input type="radio" name="a'+q.id+'" title="정답"><span>'+CN[k]+'</span><input type="text" placeholder="보기 '+(k+1)+'">';var r=o.querySelector('input[type=radio]');r.checked=q.a===k;r.onchange=function(){q.a=k;later()};var t=o.querySelector('input[type=text]');t.value=q.c[k]||"";t.oninput=function(){q.c[k]=t.value;later()};ex.appendChild(o)})(k);
-   var h=document.createElement("div");h.className="hint";h.style.marginTop="8px";h.textContent="왼쪽 동그라미를 누르면 정답으로 표시돼.";ex.appendChild(h);
+   var h=document.createElement("div");h.className="hint";h.style.marginTop="8px";h.textContent="왼쪽 동그라미를 선택하면 정답으로 표시됩니다.";ex.appendChild(h);
   }else{
    var b=document.createElement("button");b.className="btn";b.style.marginTop="8px";b.textContent="커서 위치에 빈칸 넣기 ＿＿＿＿";b.onclick=function(){var s=qq.selectionStart==null?qq.value.length:qq.selectionStart,e=qq.selectionEnd==null?s:qq.selectionEnd,ins="＿＿＿＿＿";qq.value=qq.value.slice(0,s)+ins+qq.value.slice(e);q.q=qq.value;qq.focus();qq.selectionStart=qq.selectionEnd=s+ins.length;later()};ex.appendChild(b);
    var l=document.createElement("label");l.className="l";l.textContent="정답 (정답지용, 선택)";ex.appendChild(l);
@@ -512,11 +512,11 @@ function renderCards(){
 }
 function mv(i,d){var j=i+d;if(j<0||j>=S.qs.length)return;var t=S.qs[i];S.qs[i]=S.qs[j];S.qs[j]=t;later();renderCards()}
 function clearAllQs(){
- if(!confirm("모든 문제를 삭제할까요? (기본 빈 문제 1개만 남고 초기화돼)"))return;
+ if(!confirm("모든 문제를 삭제합니까? 기본 빈 문제 1개만 남고 초기화됩니다."))return;
  S.qs=[newQ("mc")];
  save();
  renderCards();
- document.getElementById("importStatus").textContent="모든 문제를 삭제했어.";
+ document.getElementById("importStatus").textContent="모든 문제를 삭제했습니다.";
  window.scrollTo(0,0);
 }
 function normalizeImported(item){
@@ -536,16 +536,16 @@ function normalizeImported(item){
 }
 async function importJson(){
  var f=document.getElementById("jsonFile").files[0],st=document.getElementById("importStatus");
- if(!f){st.textContent="먼저 problems.json 파일을 선택해.";return}
+ if(!f){st.textContent="먼저 problems.json 파일을 선택하십시오.";return}
  try{
-  var data=JSON.parse(await f.text());if(!Array.isArray(data))throw new Error("JSON 최상위 값이 배열이 아니야.");
+  var data=JSON.parse(await f.text());if(!Array.isArray(data))throw new Error("JSON 최상위 값이 배열이 아닙니다.");
   var valid=data.filter(function(x){return x&&x.verified===true});
   var added=[],skipped=0;
   valid.forEach(function(x){var q=normalizeImported(x);if(q)added.push(q);else skipped++});
   var rejected=data.length-valid.length;
-  if(!added.length){st.textContent="가져올 수 있는 검증 통과 문제가 없어. 검증 통과 여부와 JSON 형식을 확인해.";return}
+  if(!added.length){st.textContent="가져올 수 있는 검증 통과 문제가 없습니다. 검증 통과 여부와 JSON 형식을 확인하십시오.";return}
   S.qs=S.qs.concat(added);later();renderCards();
-  st.textContent=added.length+"문제 가져옴 · 검증 실패/미표시 "+rejected+"개 제외 · 형식 오류 "+skipped+"개 제외";
+  st.textContent=added.length+"문제를 가져왔습니다. 검증 실패/미표시 "+rejected+"개 제외, 형식 오류 "+skipped+"개 제외";
  }catch(e){st.textContent="불러오기 실패: "+e.message}
 }
 function qHtml(q,n){
@@ -586,7 +586,7 @@ function renderMath(el){if(window.renderMathInElement){renderMathInElement(el,{d
 function showPv(){
  var pages=buildPages(),host=document.getElementById("pages");host.innerHTML="";var off=document.getElementById("off");off.innerHTML="";
  pages.forEach(function(p){off.appendChild(p)});renderMath(off);fit(pages);var bad=over(pages),w=document.getElementById("warn");
- w.innerHTML=bad?'<div class="warn">일부 문제가 칸에 들어가지 않아. 페이지당 문제 수를 줄이거나 자동을 선택해. ('+bad+'문제)</div>':"";
+ w.innerHTML=bad?'<div class="warn">일부 문제가 칸에 들어가지 않습니다. 페이지당 문제 수를 줄이거나 자동을 선택하십시오. ('+bad+'문제)</div>':"";
  var avail=Math.min(host.clientWidth||document.querySelector(".wrap").clientWidth-28,794),s=Math.min(1,avail/794);
  pages.forEach(function(p){var v=document.createElement("div");v.className="pvw";v.style.width=(794*s)+"px";v.style.height=(1123*s)+"px";var c=p.cloneNode(true);c.style.transform="scale("+s+")";v.appendChild(c);host.appendChild(v);renderMath(c)});
  var pp=document.getElementById("pp");pp.innerHTML="";pages.forEach(function(p){pp.appendChild(p)});
@@ -594,13 +594,13 @@ function showPv(){
 function tab(pv){document.getElementById("ed").style.display=pv?"none":"block";document.getElementById("pv").style.display=pv?"block":"none";document.getElementById("tE").className="btn"+(pv?"":" on");document.getElementById("tP").className="btn"+(pv?" on":"");if(pv)showPv();window.scrollTo(0,0)}
 function status(m){var e=document.getElementById("st");e.style.display=m?"block":"none";e.textContent=m||""}
 async function exportPdf(){
- var b=document.getElementById("bPdf"),old=b.textContent;b.disabled=true;b.textContent="만드는 중…";
+ var b=document.getElementById("bPdf"),old=b.textContent;b.disabled=true;b.textContent="생성 중…";
  try{
-  status("PDF 만드는 중…");var off=document.getElementById("off");off.innerHTML="";var pages=buildPages();pages.forEach(function(p){off.appendChild(p)});
+  status("PDF를 생성하는 중입니다…");var off=document.getElementById("off");off.innerHTML="";var pages=buildPages();pages.forEach(function(p){off.appendChild(p)});
   await new Promise(function(r){setTimeout(r,150)});if(document.fonts&&document.fonts.ready)await document.fonts.ready;renderMath(off);await new Promise(function(r){setTimeout(r,100)});fit(pages);
-  if(!window.html2canvas||!window.jspdf)throw new Error("PDF 라이브러리를 불러오지 못했어. 인터넷 연결을 확인해.");
+  if(!window.html2canvas||!window.jspdf)throw new Error("PDF 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하십시오.");
   var J=window.jspdf.jsPDF,pdf=new J({unit:"mm",format:"a4"});
-  for(var i=0;i<pages.length;i++){status("페이지 만드는 중 "+(i+1)+"/"+pages.length);var cv=await html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff",useCORS:true});if(i)pdf.addPage();pdf.addImage(cv.toDataURL("image/jpeg",.94),"JPEG",0,0,210,297)}
+  for(var i=0;i<pages.length;i++){status("페이지를 생성하는 중입니다 ("+(i+1)+"/"+pages.length+")");var cv=await html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff",useCORS:true});if(i)pdf.addPage();pdf.addImage(cv.toDataURL("image/jpeg",.94),"JPEG",0,0,210,297)}
   off.innerHTML="";var name=(S.title||"시험지").replace(/[\\/:*?"<>|\s]+/g,"_")+".pdf";pdf.save(name);status("");
  }catch(e){status("PDF 오류: "+(e.message||e))}finally{b.disabled=false;b.textContent=old}
 }
